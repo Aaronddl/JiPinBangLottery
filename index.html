@@ -1260,6 +1260,7 @@ body{
     <button class="pool-nav-btn active" type="button" data-pool="featured" aria-pressed="true">核心卡池-极品事物</button>
     <button class="pool-nav-btn" type="button" data-pool="permanent" aria-pressed="false">特别卡池-极品事件</button>
     <button class="pool-nav-btn" type="button" data-pool="classic" aria-pressed="false">经典回归-8班抽课文</button>
+    <button class="pool-nav-btn" type="button" data-pool="sayings" aria-pressed="false">唐话卡池-谁能绷住？</button>
   </nav>
 
   <!-- ========== 逐张展示 ========== -->
@@ -1779,7 +1780,7 @@ const RARITY = {
 const POOLS = {
   featured:{
     name:'核心卡池-极品事物',
-    color:'#ff7a1a',
+    color:'orange',
     cards:{
       4:[
         {name:'苍蝇', sigil:'🪰', tag:'人物'},
@@ -1811,7 +1812,7 @@ const POOLS = {
   },
   permanent:{
     name:'特别卡池-极品事件',
-    color:'#45b9ff',
+    color:'blue',
     cards:{
       4:[
         {name:'嘴中放屁', sigil:'🫧', tag:'事件'},
@@ -1842,11 +1843,12 @@ const POOLS = {
   },
   classic:{
     name:'经典回归-8班抽课文',
-    color:'#35c96f',
+    color:'green',
     cards:{
       4:[
         {name:'太阳', sigil:'☀️', tag:'人物'},
         {name:'狗', sigil:'🐶', tag:'人物'},
+        {name:'乐邦占士', sigil:'🏀', tag:'人物'},
         {name:'月亮', sigil:'🌙', tag:'人物'}
       ],
       5:[
@@ -1862,6 +1864,31 @@ const POOLS = {
         {name:'赵子熙', sigil:'👓', tag:'人物'},
         {name:'过期榨菜哥', sigil:'🥫', tag:'人物'},
         {name:'李柏航', sigil:'🧒', tag:'人物'}
+      ]
+    }
+  },
+  sayings:{
+    name:'唐话卡池-谁能绷住？',
+    color:'yellow',
+    cards:{
+      4:[
+        {name:'我脑子里有进度条', sigil:'━', tag:'DHYY'},
+        {name:'敲磊哥', sigil:'🧍‍♂️', tag:'LBY'},
+        {name:'酸红碱蓝', sigil:'🧪', tag:'ZZL'}
+      ],
+      5:[
+        {name:'游戏打得太捞了', sigil:'🏃🎮', tag:'ZZL'},
+        {name:'我要去操场跑一圈再回家', sigil:'🏃‍♀️', tag:'WYC'},
+        {name:'酸红碱蓝', sigil:'🧪', tag:'ZZL'}
+      ],
+      6:[
+        {name:'我不来但可以打', sigil:'🏸', tag:'WYC'},
+        {name:'我的眼睛好放松哦，哇哦', sigil:'👀', tag:'ZZL'},
+        {name:'我不耍，哦不对我要耍', sigil:'🎮', tag:'YYH'},
+        {name:'我要去小卖部买点吃食', sigil:'🏪', tag:'HYB'},
+        {name:'你这个十八码的', sigil:'🔞', tag:'HYB'},
+        {name:'一定要说清楚才好受吗？那天，我离开你以后，一直把你想象在自己的脑海中，玩弄着自己的定海神针，其实，巴雷特，其实只是新鲜感罢了，再给我两分钟', sigil:'💬', tag:'LBH'},
+        {name:'C可烦', sigil:'😡', tag:'WYC'}
       ]
     }
   }
