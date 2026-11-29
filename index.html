@@ -181,19 +181,27 @@ body{
   text-shadow:0 0 14px var(--pool-accent);
 }
 .featured-roster{
-  width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;
+  width:100%;max-height:48vh;display:flex;flex-direction:column;gap:7px;
+  overflow-x:hidden;overflow-y:auto;padding:2px 4px 2px 2px;
+  overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;scrollbar-color:var(--pool-accent) transparent;
 }
+.featured-roster::-webkit-scrollbar{width:4px}
+.featured-roster::-webkit-scrollbar-thumb{border-radius:4px;background:var(--pool-accent)}
 .featured-card{
-  min-width:0;min-height:90px;padding:10px 5px;border-radius:12px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  min-width:0;min-height:42px;padding:7px 12px;border-radius:10px;
+  display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;
   border:1px solid color-mix(in srgb,var(--pool-accent) 48%,transparent);
   background:linear-gradient(150deg,rgba(255,255,255,.055),rgba(0,0,0,.4));
   box-shadow:0 0 20px -10px var(--pool-accent),inset 0 0 18px -12px var(--pool-accent);
 }
-.featured-sigil{font-size:28px;line-height:1;text-shadow:0 0 16px var(--pool-accent)}
+.featured-sigil{
+  width:28px;flex:0 0 28px;text-align:center;
+  font-size:21px;line-height:1;text-shadow:0 0 16px var(--pool-accent);
+}
 .featured-name{
-  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  color:#f5ece4;font-size:11px;font-weight:700;
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:#f5ece4;font-size:12px;font-weight:700;
 }
 .pool-nav{
   position:absolute;z-index:40;left:10px;right:10px;bottom:calc(7px + env(safe-area-inset-bottom,0px));
@@ -973,10 +981,10 @@ body{
   .brand-sub{font-size:7px}
   .top-rates .pool-chip{font-size:8px;padding:3px 5px}
   .roster-wrap{max-width:100%;gap:8px}
-  .featured-roster{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-  .featured-card{min-height:68px;padding:6px 4px;gap:4px}
-  .featured-sigil{font-size:22px}
-  .featured-name{font-size:9px}
+  .featured-roster{max-height:46vh;gap:5px}
+  .featured-card{min-height:32px;padding:4px 8px;gap:8px}
+  .featured-sigil{width:22px;flex-basis:22px;font-size:17px}
+  .featured-name{font-size:10px}
   #leverBar{z-index:30}
   .title-sub{
     font-size:9px;letter-spacing:.35em;text-indent:.35em;margin-bottom:8px;
