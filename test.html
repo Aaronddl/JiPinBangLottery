@@ -197,17 +197,22 @@ body{
 }
 .pool-nav{
   position:absolute;z-index:40;left:10px;right:10px;bottom:calc(7px + env(safe-area-inset-bottom,0px));
-  display:flex;justify-content:center;gap:8px;padding:7px;
+  display:flex;justify-content:flex-start;flex-wrap:nowrap;gap:8px;padding:7px;
+  overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;scrollbar-color:var(--pool-accent) transparent;
+  touch-action:pan-x;
   border:1px solid color-mix(in srgb,var(--pool-accent) 34%,transparent);
   border-radius:16px;background:rgba(8,5,4,.86);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   transition:opacity .25s,transform .25s;
 }
+.pool-nav::-webkit-scrollbar{height:4px}
+.pool-nav::-webkit-scrollbar-thumb{border-radius:4px;background:var(--pool-accent)}
 .pool-nav.hidden{opacity:0;pointer-events:none;transform:translateY(12px)}
 .pool-nav-btn{
-  flex:1;max-width:190px;padding:9px 10px;border-radius:10px;
+  flex:0 0 auto;max-width:none;padding:9px 10px;border-radius:10px;
   color:rgba(255,232,215,.68);font-family:inherit;font-size:12px;font-weight:700;
-  line-height:1.2;letter-spacing:.1em;
+  line-height:1.2;letter-spacing:.1em;white-space:nowrap;
   border:1px solid transparent;background:transparent;cursor:pointer;
 }
 .pool-nav-btn.active{
@@ -1169,7 +1174,7 @@ body{
 @media (orientation: landscape){
   .pool-nav{
     left:10px;right:10px;top:auto;bottom:calc(7px + env(safe-area-inset-bottom,0px));
-    width:auto;flex-direction:row;justify-content:center;transform:none;
+    width:auto;flex-direction:row;justify-content:flex-start;transform:none;
   }
   .pool-nav.hidden{transform:translateY(12px)}
   .pool-nav-btn{width:auto;writing-mode:horizontal-tb}
@@ -1252,8 +1257,9 @@ body{
 
   <!-- 卡池列表：如需更换卡池或六星名单，请编辑下方 POOLS 配置。 -->
   <nav class="pool-nav" id="poolNav" aria-label="选择卡池">
-    <button class="pool-nav-btn active" type="button" data-pool="featured" aria-pressed="true">核心卡池-所有集合</button>
+    <button class="pool-nav-btn active" type="button" data-pool="featured" aria-pressed="true">核心卡池-极品事物</button>
     <button class="pool-nav-btn" type="button" data-pool="permanent" aria-pressed="false">特别卡池-极品事件</button>
+    <button class="pool-nav-btn" type="button" data-pool="classic" aria-pressed="false">经典回归-8班抽课文</button>
   </nav>
 
   <!-- ========== 逐张展示 ========== -->
@@ -1772,32 +1778,34 @@ const RARITY = {
 /* ★★★ 卡池列表配置：专题卡池、常驻卡池的名单分别独立维护。 */
 const POOLS = {
   featured:{
-    name:'核心卡池-所有集合',
+    name:'核心卡池-极品事物',
     color:'#ff7a1a',
     cards:{
       4:[
-        {name:'苍蝇', sigil:'🪰', tag:''},
-        {name:'大象', sigil:'🐘', tag:''},
-        {name:'爸爸的雷达', sigil:'💿', tag:''},
-        {name:'进度条', sigil:'━', tag:''},
-        {name:'香肠', sigil:'🌭', tag:''},
-        {name:'列巴', sigil:'🥖', tag:''},
-        {name:'土豆', sigil:'🥔', tag:''}
+        {name:'苍蝇', sigil:'🪰', tag:'人物'},
+        {name:'大象', sigil:'🐘', tag:'人物'},
+        {name:'爸爸的雷达', sigil:'💿', tag:'抽象'},
+        {name:'进度条', sigil:'━', tag:'比喻'},
+        {name:'香肠', sigil:'🌭', tag:'人物'},
+        {name:'列巴', sigil:'🥖', tag:'人物'},
+        {name:'土豆', sigil:'🥔', tag:'人物'}
       ],
       5:[
-        {name:'口哥', sigil:'口', tag:''},
-        {name:'我不来但可以打', sigil:'🏸', tag:''},
-        {name:'哨位', sigil:'𓃟', tag:''},
-        {name:'报菜名', sigil:'📜', tag:''},
-        {name:'上海三打一', sigil:'♠️', tag:''}
+        {name:'口哥', sigil:'口', tag:'人物'},
+        {name:'我不来但可以打', sigil:'🏸', tag:'唐话'},
+        {name:'哨位', sigil:'𓃟', tag:'人物'},
+        {name:'报菜名', sigil:'📜', tag:'行为'},
+        {name:'上海三打一', sigil:'♠️', tag:'行为'}
       ],
       6:[
-        {name:'极品帮', sigil:'☨', tag:''},
-        {name:'YuHao', sigil:'Yu', tag:''},
-        {name:'阳光Alg哥', sigil:'🌞', tag:''},
-        {name:'333', sigil:'3', tag:''},
-        {name:'C可烦', sigil:'😡', tag:''},
-        {name:'老玉米', sigil:'🌽', tag:''}
+        {name:'极品帮', sigil:'۩', tag:'组织'},
+        {name:'YuHao', sigil:'Yu', tag:'人物'},
+        {name:'阳光Alg哥', sigil:'🌞', tag:'人物'},
+        {name:'333', sigil:'3', tag:'人物'},
+        {name:'C可烦', sigil:'😡', tag:'唐话'},
+        {name:'去操场跑一圈再回家', sigil:'🏃‍♀️', tag:'唐话'},
+        {name:'100分', sigil:'💯', tag:'行为'},
+        {name:'***', sigil:'🌽', tag:'人物'}
       ]
     }
   },
@@ -1806,25 +1814,53 @@ const POOLS = {
     color:'#45b9ff',
     cards:{
       4:[
-        {name:'苍蝇', sigil:'🪰', tag:''},
-        {name:'大象', sigil:'🐘', tag:''},
-        {name:'爸爸的雷达', sigil:'💿', tag:''},
-        {name:'进度条', sigil:'━', tag:''},
-        {name:'香肠', sigil:'🌭', tag:''},
-        {name:'列巴', sigil:'🥖', tag:''},
-        {name:'土豆', sigil:'🥔', tag:''}
+        {name:'嘴中放屁', sigil:'🫧', tag:'事件'},
+        {name:'YYH大大地破绷', sigil:'🤣', tag:'事件'},
+        {name:'ZZL大喘气', sigil:'💨', tag:'事件'},
+        {name:'YYH破绷', sigil:'🤣', tag:'事件'}
       ],
       5:[
-        {name:'口哥', sigil:'口', tag:''},
-        {name:'我不来但可以打', sigil:'🏸', tag:''},
-        {name:'哨位', sigil:'𓃟', tag:''},
-        {name:'报菜名', sigil:'📜', tag:''},
-        {name:'上海三打一', sigil:'♠️', tag:''}
+        {name:'唐话聚宝盆', sigil:'🗣️', tag:'事件'},
+        {name:'报菜名', sigil:'📜', tag:'事件'},
+        {name:'打CS2放松眼睛', sigil:'👀', tag:'事件'},
+        {name:'酸红碱蓝', sigil:'🧪', tag:'事件'},
+        {name:'ZZL扔笔', sigil:'✏️', tag:'事件'},
+        {name:'还有20分钟考完历史', sigil:'📚', tag:'事件'},
+        {name:'论阳光菇和向日葵', sigil:'🌻', tag:'事件'}
       ],
       6:[
-        {name:'阳光Alg哥', sigil:'🌞', tag:''},
-        {name:'333', sigil:'3', tag:''},
-        {name:'老玉米', sigil:'🌽', tag:''}
+        {name:'阳光Alg', sigil:'🌞', tag:'事件'},
+        {name:'“香肠”事件', sigil:'🌭', tag:'事件'},
+        {name:'333WomanWC', sigil:'🚾', tag:'事件'},
+        {name:'威胁YYH破绷', sigil:'☼', tag:'事件'},
+        {name:'***第二次事变', sigil:'🌽', tag:'事件'},
+        {name:'口哥窜稀', sigil:'💩', tag:'事件'},
+        {name:'ZZL极品行为模仿秀', sigil:'🎭', tag:'事件'},
+        {name:'李柏航直播', sigil:'🎥', tag:'事件'}
+      ]
+    }
+  },
+  classic:{
+    name:'经典回归-8班抽课文',
+    color:'#35c96f',
+    cards:{
+      4:[
+        {name:'太阳', sigil:'☀️', tag:'人物'},
+        {name:'狗', sigil:'🐶', tag:'人物'},
+        {name:'月亮', sigil:'🌙', tag:'人物'}
+      ],
+      5:[
+        {name:'丁军华', sigil:'👩‍🏫', tag:'人物'},
+        {name:'周智立', sigil:'立', tag:'人物'},
+        {name:'苍蝇', sigil:'🪰', tag:'人物'}
+      ],
+      6:[
+        {name:'骥骥', sigil:'🐔', tag:'事件'},
+        {name:'***', sigil:'🌽', tag:'事件'},
+        {name:'口哥', sigil:'口', tag:'事件'},
+        {name:'赵子熙', sigil:'👓', tag:'人物'},
+        {name:'过期榨菜哥', sigil:'🥫', tag:'人物'},
+        {name:'李柏航', sigil:'🧒', tag:'事件'}
       ]
     }
   }
@@ -2350,6 +2386,15 @@ track.addEventListener('lostpointercapture', () => {
 
 /* ================= 开始抽卡 ================= */
 function startPull(){
+  const cards = POOLS[selectedPool].cards;
+  if (![4,5,6].every(stars => cards[stars].length > 0)){
+    pos = 0;
+    render();
+    leverHint.textContent = '请先为当前卡池配置四、五星和六星卡牌';
+    leverHint.style.color = POOLS[selectedPool].color;
+    return;
+  }
+
   locked = true;
   pullModeRow.classList.add('disabled');
   results = rollN(pullCount);

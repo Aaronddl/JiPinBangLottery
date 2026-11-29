@@ -1254,6 +1254,7 @@ body{
   <nav class="pool-nav" id="poolNav" aria-label="选择卡池">
     <button class="pool-nav-btn active" type="button" data-pool="featured" aria-pressed="true">核心卡池-极品事物</button>
     <button class="pool-nav-btn" type="button" data-pool="permanent" aria-pressed="false">特别卡池-极品事件</button>
+    <button class="pool-nav-btn" type="button" data-pool="classic" aria-pressed="false">经典回归-8班抽课文</button>
   </nav>
 
   <!-- ========== 逐张展示 ========== -->
@@ -1833,6 +1834,30 @@ const POOLS = {
         {name:'李柏航直播', sigil:'🎥', tag:'事件'}
       ]
     }
+  },
+  classic:{
+    name:'经典回归-8班抽课文',
+    color:'#35c96f',
+    cards:{
+      4:[
+        {name:'太阳', sigil:'☀️', tag:'人物'},
+        {name:'狗', sigil:'🐶', tag:'人物'},
+        {name:'月亮', sigil:'🌙', tag:'人物'}
+      ],
+      5:[
+        {name:'丁军华', sigil:'👩‍🏫', tag:'人物'},
+        {name:'周智立', sigil:'立', tag:'人物'},
+        {name:'苍蝇', sigil:'🪰', tag:'人物'}
+      ],
+      6:[
+        {name:'骥骥', sigil:'🐔', tag:'事件'},
+        {name:'***', sigil:'🌽', tag:'事件'},
+        {name:'口哥', sigil:'口', tag:'事件'},
+        {name:'赵子熙', sigil:'👓', tag:'人物'},
+        {name:'过期榨菜哥', sigil:'🥫', tag:'人物'},
+        {name:'李柏航', sigil:'🧒', tag:'事件'}
+      ]
+    }
   }
 };
 
@@ -2356,6 +2381,15 @@ track.addEventListener('lostpointercapture', () => {
 
 /* ================= 开始抽卡 ================= */
 function startPull(){
+  const cards = POOLS[selectedPool].cards;
+  if (![4,5,6].every(stars => cards[stars].length > 0)){
+    pos = 0;
+    render();
+    leverHint.textContent = '请先为当前卡池配置四、五星和六星卡牌';
+    leverHint.style.color = POOLS[selectedPool].color;
+    return;
+  }
+
   locked = true;
   pullModeRow.classList.add('disabled');
   results = rollN(pullCount);
